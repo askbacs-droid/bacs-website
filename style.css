@@ -96,6 +96,12 @@ input,select,textarea{width:100%;padding:14px;background:transparent;border:1px 
 select option{color:#171717}
 input::placeholder,textarea::placeholder{color:var(--onbrand);opacity:.6}
 .contact .btn{background:var(--onbrand);color:var(--brand)}
+.contact .btn:disabled{opacity:.6;cursor:default;transform:none}
+.contact .btn.wa{background:none;color:var(--onbrand);border:1.5px solid var(--onbrand);text-align:center}
+.send{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:480px){.send{grid-template-columns:1fr}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#note{min-height:1.65em;font-size:14px}
 footer.site{padding:34px 0;font-size:13px;color:var(--muted)}
 footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 button.wc{border:0;padding:0;width:100%;text-align:left;font:inherit;cursor:pointer}

@@ -7,12 +7,19 @@ function paint(){if(tg)tg.textContent=cur()==='dark'?'\u2600':'\u263e'}
 try{var s=localStorage.getItem('bacs-theme');if(s==='dark'||s==='light')r.setAttribute('data-theme',s)}catch(e){}
 paint();
 if(tg)tg.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('bacs-theme',n)}catch(e){}paint()});
-/* contact form -> email */
+/* contact form -> sent by the site itself */
 var f=document.getElementById('f');
-if(f)f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);
-var body='Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nService: '+d.get('service')+'\n\n'+d.get('msg');
-document.getElementById('note').textContent='Opening your email app\u2026';
-location.href='mailto:ask.bacs@gmail.com?subject='+encodeURIComponent('New enquiry: '+d.get('service'))+'&body='+encodeURIComponent(body)});
+if(f)f.addEventListener('submit',function(e){e.preventDefault();
+var b=document.getElementById('send'),n=document.getElementById('note'),d={};new FormData(f).forEach(function(v,k){d[k]=v});
+if(b.disabled)return;b.disabled=true;b.textContent='Sending\u2026';n.textContent='';
+fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+.then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok&&j.ok===true,status:r.status}})})
+.catch(function(){return {ok:false,status:0}})
+.then(function(r){b.disabled=false;b.textContent='Send message';
+if(r.ok){f.reset();n.textContent="Thank you. Your message has been sent, and we'll reply within one working day."}
+else if(r.status===400)n.textContent='Please check your name, email address and message, then try again.';
+else if(r.status===429)n.textContent='Too many messages at once. Please wait a minute and try again.';
+else n.textContent="Sorry, your message didn't send. Please use the WhatsApp button or email ask@bacs.mv."})});
 /* work gallery */
 var cards=[].slice.call(document.querySelectorAll('.wc')),fl=document.getElementById('flt');
 var names={video:'Videos',post:'Social posts',event:'Events'};
