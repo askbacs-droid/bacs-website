@@ -1,3 +1,4 @@
+(function(){var w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode())n.data=n.data.replace(/\u00a9 \d{4}/,'\u00a9 '+new Date().getFullYear())})();
 (function(){
 var r=document.documentElement;
 /* day / night */
